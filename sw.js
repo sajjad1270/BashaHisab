@@ -2,7 +2,7 @@
  * Cache only the app shell and app icons.
  * Supabase/API/auth requests are deliberately never cached.
  */
-const CACHE_NAME = "bashahisab-shell-v1";
+const CACHE_NAME = "bashahisab-shell-v2";
 const BASE_URL = self.registration.scope;
 const APP_ROOT = new URL("./", BASE_URL).href;
 const INDEX_URL = new URL("index.html", BASE_URL).href;
