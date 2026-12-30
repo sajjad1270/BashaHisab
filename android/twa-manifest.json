@@ -1,0 +1,29 @@
+{
+  "packageId": "com.sajjad1270.bashahisab",
+  "host": "sajjad1270.github.io",
+  "name": "BashaHisab — বাসার হিসাব",
+  "launcherName": "BashaHisab",
+  "appVersion": "1.0.0",
+  "appVersionCode": 1,
+  "startUrl": "/BashaHisab/#home",
+  "webManifestUrl": "https://sajjad1270.github.io/BashaHisab/manifest.webmanifest",
+  "iconUrl": "https://sajjad1270.github.io/BashaHisab/icons/icon-512.png",
+  "maskableIconUrl": "https://sajjad1270.github.io/BashaHisab/icons/icon-512-maskable.png",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#006353",
+  "themeColorDark": "#006353",
+  "navigationColor": "#006353",
+  "navigationColorDark": "#006353",
+  "backgroundColor": "#0b1e27",
+  "splashScreenFadeOutDuration": 300,
+  "enableNotifications": false,
+  "enableSiteSettingsShortcut": false,
+  "fallbackType": "customtabs",
+  "minSdkVersion": 24,
+  "signingKey": {
+    "path": "android.keystore",
+    "alias": "bashahisab"
+  },
+  "fingerprints": []
+}
