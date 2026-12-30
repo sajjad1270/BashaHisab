@@ -32,17 +32,18 @@ if not exist android.keystore (
 )
 
 echo.
+echo Updating Android project from twa-manifest.json...
+echo On first use, Bubblewrap may install or configure JDK / Android SDK tools.
+call bubblewrap update
+if errorlevel 1 exit /b 1
+
+echo.
 echo Checking Bubblewrap environment...
 call bubblewrap doctor
 if errorlevel 1 (
   echo Fix the JDK / Android SDK paths shown above, then run this script again.
   exit /b 1
 )
-
-echo.
-echo Updating Android project from twa-manifest.json...
-call bubblewrap update
-if errorlevel 1 exit /b 1
 
 echo.
 echo Building signed APK and AAB...
