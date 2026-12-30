@@ -2,7 +2,7 @@
  * Cache only the app shell and app icons.
  * Supabase/API/auth requests are deliberately never cached.
  */
-const CACHE_NAME = "bashahisab-shell-v2";
+const CACHE_NAME = "bashahisab-shell-v3";
 const BASE_URL = self.registration.scope;
 const APP_ROOT = new URL("./", BASE_URL).href;
 const INDEX_URL = new URL("index.html", BASE_URL).href;
@@ -45,23 +45,33 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
+    // Stale-while-revalidate: serve the cached app immediately and refresh
+    // the shell in the background for the next launch.
+    const cacheUpdate = (async () => {
+      const response = await fetch(request, { cache: "no-cache" });
+      if (response && response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(APP_ROOT, response.clone());
+        await cache.put(INDEX_URL, response.clone());
+      }
+      return response;
+    })();
+
+    event.waitUntil(cacheUpdate.then(() => undefined).catch(() => undefined));
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(APP_ROOT) || await cache.match(INDEX_URL);
+      if (cached) return cached;
       try {
-        const response = await fetch(request);
-        if (response && response.ok) {
-          await cache.put(APP_ROOT, response.clone());
-          await cache.put(INDEX_URL, response.clone());
-        }
-        return response;
+        const response = await cacheUpdate;
+        if (response) return response;
       } catch (error) {
-        const fallback = await cache.match(APP_ROOT) || await cache.match(INDEX_URL);
-        if (fallback) return fallback;
-        return new Response("BashaHisab is offline. Please reconnect and try again.", {
-          status: 503,
-          headers: { "Content-Type": "text/plain; charset=utf-8" }
-        });
+        // No cached shell and the network is unavailable.
       }
+      return new Response("BashaHisab is offline. Please reconnect and try again.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      });
     })());
     return;
   }
