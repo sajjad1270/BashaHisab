@@ -9,3 +9,15 @@
 build/
 app/build/
 node_modules/
+*.apk
+*.aab
+*.idsig
+app/
+gradle/
+gradlew
+gradlew.bat
+build.gradle
+settings.gradle
+gradle.properties
+manifest-checksum.txt
+store_icon.png
